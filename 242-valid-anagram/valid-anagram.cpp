@@ -4,19 +4,14 @@ public:
         if (s.size() != t.size()) {
             return false;
         }
-        unordered_map<char, int> freq;
-        for (int i = 0; i < s.size(); i++) {
-            freq[s[i]]++;
+        int count[26] ={0};
+        for(int i=0; i<s.size();i++){
+            count[s[i] - 'a']++;
+            count[t[i] - 'a']--;
         }
-        for (int i = 0; i < t.size(); i++) {
-            if (!freq.count(t[i])) {
-                return false;
-            }
-            freq[t[i]]--;
-            if (freq[t[i]] == 0) {
-                freq.erase(t[i]);
-            }
+        for(int i=0; i<26; i++){
+            if (count[i]!=0) return false;
         }
-        return freq.size() == 0;
+        return true;
     }
 };
