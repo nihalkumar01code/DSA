@@ -7,9 +7,7 @@ public:
              }
         for(int j=0; j<ransomNote.size();j++){
             freq[ransomNote[j]-'a']--;
-        }
-        for(int k=0; k<26;k++){
-            if(freq[k]<0){
+            if(freq[ransomNote[j]-'a']<0){
                 return false;
             }
         }
